@@ -4,7 +4,7 @@
 <hibernate-configuration>
     <session-factory>
         <property name="hibernate.connection.driver_class">oracle.jdbc.OracleDriver</property>
-        <property name="hibernate.connection.url">jdbc:oracle:thin:@172.17.20.39:1521:etsi</property>
+        <property name="hibernate.connection.url">jdbc:oracle:thin:@//localhost:1521/etsi</property>
         <property name="hibernate.connection.username">DDSI_041</property>
         <property name="hibernate.connection.password">Usuario041</property>
         <property name="hibernate.show_sql">true</property>

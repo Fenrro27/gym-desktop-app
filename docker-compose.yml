@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: gym_mariadb
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=DDSI_041
+      - MARIADB_USER=DDSI_041
+      - MARIADB_PASSWORD=Usuario041
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database/init-scripts/init-mariadb.sql:/docker-entrypoint-initdb.d/init-mariadb.sql
+    restart: unless-stopped
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: gym_oracle
+    environment:
+      - ORACLE_PASSWORD=Usuario041
+      - APP_USER=DDSI_041
+      - APP_PASSWORD=Usuario041
+      - ORACLE_DATABASE=etsi
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./database/init-scripts/init-oracle.sql:/container-entrypoint-initdb.d/init-oracle.sql
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+  oracle_data:
